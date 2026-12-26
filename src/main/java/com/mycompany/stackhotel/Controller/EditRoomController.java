@@ -4,7 +4,6 @@
  */
 package com.mycompany.stackhotel.controller;
 
-import com.mycompany.stackhotel.App;
 import com.mycompany.stackhotel.model.Room;
 import com.mycompany.stackhotel.model.RoomType;
 import java.io.IOException;
@@ -19,12 +18,10 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.ComboBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.control.cell.TextFieldListCell;
 import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.util.converter.FloatStringConverter;
 import javafx.util.converter.IntegerStringConverter;
@@ -101,10 +98,6 @@ public class EditRoomController implements Initializable {
 
     @FXML
     private void logOut() {
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("s");
-        alerta.setContentText("sdf");
-        alerta.showAndWait();
         //logedAdmin = null;
         //App.setRoot("MainView");
     }

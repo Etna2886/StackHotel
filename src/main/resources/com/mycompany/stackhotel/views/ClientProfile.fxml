@@ -24,7 +24,7 @@
          <children>
             <Button fx:id="btnHome" mnemonicParsing="false" onAction="#goHome" style="-fx-background-color: transparent;">
                <graphic>
-                  <ImageView fitHeight="40.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="60.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../stack_hotel_emblema_sh.jpeg" />
                      </image>
