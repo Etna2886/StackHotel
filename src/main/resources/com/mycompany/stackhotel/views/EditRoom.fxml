@@ -13,33 +13,34 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="300.0" minWidth="450.0" prefHeight="450.0" prefWidth="700.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.stackhotel.controller.EditRoomController">
+<BorderPane minHeight="446.0" minWidth="569.0" prefHeight="474.0" prefWidth="600.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.stackhotel.controller.EditRoomController">
    <top>
-      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #ffffff;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="12.0" left="16.0" right="16.0" top="10.0" />
+            <Insets bottom="12.0" left="32.0" right="32.0" top="10.0" />
          </padding>
          <children>
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
-                  <ImageView fitHeight="50.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="60.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../stack_hotel_emblema_sh.jpeg" />
                      </image>
                   </ImageView>
-                  <Label text="Stack Hotel" textFill="#30212b">
+                  <Label text="Stack Hotel">
                      <font>
-                        <Font name="Book Antiqua" size="24.0" />
+                        <Font name="Book Antiqua" size="22.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
             <Region HBox.hgrow="ALWAYS" />
-            <MenuBar style="-fx-background-color: #ffffff;">
+            <MenuBar style="-fx-background-color: white; -fx-border-color: #d9bfd0; -fx-border-radius: 6;">
                <menus>
-                  <Menu fx:id="admin" mnemonicParsing="false" style="-fx-font-family: Book Antiqua; -fx-font-size: 16;" text="Usuario">
+                  <Menu fx:id="admin" mnemonicParsing="false" text="User">
                      <items>
                         <MenuItem mnemonicParsing="false" onAction="#logOut" text="Log Out" />
                      </items>
@@ -50,33 +51,62 @@
       </HBox>
    </top>
    <center>
-      <TableView fx:id="tvRoom" style="-fx-background-color: #ffffff;" BorderPane.alignment="CENTER">
-         <columns>
-            <TableColumn editable="false" prefWidth="100.0" text="Number" />
-            <TableColumn fx:id="tcBeds" prefWidth="100.0" text="Beds" />
-            <TableColumn fx:id="tcType" prefWidth="100.0" text="Type" />
-            <TableColumn fx:id="tcPrice" prefWidth="100.0" text="Price" />
-            <TableColumn editable="false" prefWidth="100.0" text="Status" />
-         </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-         <BorderPane.margin>
-            <Insets left="16.0" right="16.0" />
-         </BorderPane.margin>
-      </TableView>
+      <VBox prefWidth="600.0" spacing="4.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets left="32.0" right="32.0" top="20.0" />
+         </padding>
+         <children>
+            <Label prefHeight="40.0" prefWidth="289.0" text="Room Management" textFill="#701553">
+               <font>
+                  <Font name="Book Antiqua" size="32.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tvRoom" style="-fx-base: #f3e3ee; -fx-control-inner-background: white; -fx-control-inner-background-alt: #fcf7fa; -fx-selection-bar: #f1dfea;" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn editable="false" prefWidth="100.0" text="NUMBER" />
+                  <TableColumn fx:id="tcBeds" prefWidth="100.0" text="BEDS" />
+                  <TableColumn fx:id="tcType" prefWidth="100.0" text="TYPE" />
+                  <TableColumn fx:id="tcPrice" prefWidth="100.0" text="PRICE/NIGHT" />
+                  <TableColumn editable="false" prefWidth="100.0" text="STATUS" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </children>
+      </VBox>
    </center>
    <bottom>
-      <Button mnemonicParsing="false" onAction="#goToExtraServices" style="-fx-background-color: #30212B;" text="Edit Extra Services" textFill="WHITE" BorderPane.alignment="CENTER">
-         <font>
-            <Font name="Georgia" size="16.0" />
-         </font>
-         <padding>
-            <Insets bottom="8.0" left="20.0" right="20.0" top="8.0" />
-         </padding>
-         <BorderPane.margin>
-            <Insets bottom="16.0" top="16.0" />
-         </BorderPane.margin>
-      </Button>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER">
+               <padding>
+                  <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="32.0" right="32.0" top="14.0" />
+               </VBox.margin>
+               <children>
+                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#goToExtraServices" style="-fx-background-color: #4f244a; -fx-background-radius: 6;" text="Manage Extra Services" textFill="WHITE">
+                     <padding>
+                        <Insets bottom="8.0" left="14.0" right="14.0" top="8.0" />
+                     </padding>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" style="-fx-background-color: white;">
+               <padding>
+                  <Insets bottom="12.0" left="32.0" right="32.0" top="12.0" />
+               </padding>
+               <children>
+                  <Label text="Stack Hotel" textFill="#701553">
+                     <font>
+                        <Font name="Book Antiqua" size="15.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
    </bottom>
 </BorderPane>

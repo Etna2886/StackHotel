@@ -1,11 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.stackhotel.controller.ClientProfileController">
-    
-</AnchorPane>
+<BorderPane minHeight="446.0" minWidth="569.0" prefHeight="474.0" prefWidth="600.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.stackhotel.controller.ClientProfileController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="6.0">
+         <padding>
+            <Insets bottom="10.0" left="24.0" right="24.0" top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnHome" mnemonicParsing="false" onAction="#goHome" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="40.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../stack_hotel_emblema_sh.jpeg" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Label text="Stack Hotel" textFill="#701553">
+               <font>
+                  <Font name="Book Antiqua" size="22.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <MenuBar style="-fx-background-color: white; -fx-border-color: #d9bfd0; -fx-border-radius: 6;">
+               <menus>
+                  <Menu fx:id="mnUser" mnemonicParsing="false" text="Mi cuenta">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#logOut" text="Log Out" />
+                     </items>
+                  </Menu>
+               </menus>
+            </MenuBar>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER" spacing="14.0">
+         <padding>
+            <Insets bottom="20.0" left="32.0" right="32.0" top="20.0" />
+         </padding>
+         <children>
+            <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox prefWidth="380.0" spacing="10.0" style="-fx-background-color: #fcf7fa; -fx-border-color: #d9bfd0; -fx-background-radius: 12; -fx-border-radius: 12; -fx-padding: 14;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Reservations" textFill="#701553">
+                           <font>
+                              <Font name="Book Antiqua" size="20.0" />
+                           </font>
+                        </Label>
+                        <ListView fx:id="lvReservation" prefHeight="200.0" prefWidth="200.0" style="-fx-border-color: #fcf7fa;" />
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="380.0" spacing="10.0" style="-fx-border-color: #d9bfd0; -fx-border-radius: 12; -fx-padding: 14;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Extra Services" textFill="#701553">
+                           <font>
+                              <Font name="Book Antiqua" size="20.0" />
+                           </font>
+                        </Label>
+                        <ListView fx:id="lvExtraS" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #fcf7fa; -fx-border-color: white;" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label fx:id="lblError" text="You must select an item before you can delete it." textFill="#fd0000">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER">
+               <children>
+                  <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#delete" style="-fx-background-color: #a83ea8; -fx-border-color: black; -fx-background-radius: 6; -fx-border-radius: 6;" text="Eliminar reserva" textFill="#30212b">
+                     <font>
+                        <Font name="Book Antiqua" size="13.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+                     </padding>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="TOP_RIGHT">
+         <padding>
+            <Insets bottom="12.0" left="32.0" right="32.0" top="12.0" />
+         </padding>
+         <children>
+            <Label text="Stack Hotel" textFill="#a83ea8">
+               <font>
+                  <Font name="Book Antiqua" size="15.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
