@@ -8,6 +8,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
 /**
  * JavaFX App
  */
@@ -18,8 +21,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("EditRoom"), 640, 480);
+        EntityManagerFactory emf =
+Persistence.createEntityManagerFactory("institutoPU");
         stage.setScene(scene);
         stage.show();
+        emf.close(); 
     }
 
     public static void setRoot(String fxml) throws IOException {
