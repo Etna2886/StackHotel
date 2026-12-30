@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+    version="3.2">
+    <persistence-unit name="hibernateTest">
+        <class>com.mycompany.stackhotel.model.Room</class>
+        <class>com.mycompany.stackhotel.model.Client</class>
+        <class>com.mycompany.stackhotel.model.Reservation</class>
+        <class>com.mycompany.stackhotel.model.ExtraService</class>
+        <class>com.mycompany.stackhotel.model.Travel</class>
+        <class>com.mycompany.stackhotel.model.Service</class>
+        <class>com.mycompany.stackhotel.model.Booking</class>
+        <class>com.mycompany.stackhotel.model.Admin</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver" />
+            <property name="jakarta.persistence.jdbc.url"
+                value="jdbc:mysql://localhost:3306/stackHotel" />
+            <property name="jakarta.persistence.jdbc.user" value="root" />
+            <property name="jakarta.persistence.jdbc.password" value="123" />
+            <property name="hibernate.hbm2ddl.auto" value="create" />
+            <property name="hibernate.show_sql" value="true" />
+        </properties>
+    </persistence-unit>
+</persistence>
